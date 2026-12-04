@@ -1,0 +1,26 @@
+PS G:\Geany> foreach ($target in @(
+>>     "$GeanyRoot\bin\geany.exe",
+>>     "$GeanyRoot\uninst.exe"
+>> )) {
+>>     $handle = $null
+>>     try {
+>>         $handle = [System.IO.File]::Open(
+>>             $target,
+>>             [System.IO.FileMode]::Open,
+>>             [System.IO.FileAccess]::Write,
+>>             [System.IO.FileShare]::ReadWrite
+>>         )
+>>         "WRITE ACCESS BERHASIL: $target"
+>>     }
+>>     catch {
+>>         "WRITE ACCESS GAGAL: $target -- $($_.Exception.Message)"
+>>     }
+>>     finally {
+>>         if ($null -ne $handle) { $handle.Dispose() }
+>>     }
+>> }
+WRITE ACCESS BERHASIL: G:\Geany\bin\geany.exe
+WRITE ACCESS BERHASIL: G:\Geany\uninst.exe
+PS G:\Geany> whoami
+desktop-dobikkl\acltester
+PS G:\Geany>
